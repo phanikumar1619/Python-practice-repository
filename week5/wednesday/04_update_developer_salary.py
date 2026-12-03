@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 import mysql.connector as db
 
 mydb = db.connect(host = "localhost" , user = "root" , password = "M1racle@123" , database = "restaurant_management")
@@ -74,6 +75,31 @@ else:
         mycursor.execute(select_sql, values)
         for emp in mycursor.fetchall():
             print(f"ID: {emp[0]}  Name: {emp[1]} {emp[2]}  Salary: {emp[3]}")
+=======
+
+import mysql.connector as db
+
+mydb = db.connect(
+    host="localhost", user="root",
+    password="M1racle@123", database="restaurant_management"
+)
+mycursor = mydb.cursor()
+
+amount = float(input("Enter salary increment: "))
+
+sql = """
+UPDATE employees
+SET salary = salary + %s
+WHERE first_name LIKE 'S%'
+AND last_name LIKE '%T'
+AND LOWER(designation) = 'developer'
+"""
+
+mycursor.execute(sql, (amount,))
+mydb.commit()
+
+print(mycursor.rowcount, "employee salary/salaries updated.")
+>>>>>>> Stashed changes
 
 mycursor.close()
 mydb.close()
