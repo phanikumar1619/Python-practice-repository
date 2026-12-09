@@ -1,9 +1,9 @@
 def find_second_smallest(numbers):
 
-    # small = numbers[0]
-    # for i in numbers:
-    #     if small > i:
-    #         small = i
+    small = numbers[0]
+    for i in numbers:
+        if small > i:
+            small = i
     second_small = None
     for i in numbers:
         if small < i:
